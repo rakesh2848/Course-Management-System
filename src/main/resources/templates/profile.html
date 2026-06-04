@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Profile</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<style>
+body{
+background: #f4f7fc;
+}
+.profile-card{
+max-width: 700px;
+margin: auto;
+margin-top:50px;
+border:none;
+border-radius:20px;
+box-shadow: 0 5px 20px rgb(0,0,0,0.1);
+
+
+}
+.profile-header{
+background:linear-gradient(135deg,#0d6efd,#6610f2);
+color: white;
+text-align: center;
+padding :30px;
+border-radius: 20px 20px 0 0;
+}
+.profile-img
+{
+width: 100px;
+height: 100px;
+border-radius: 50%;
+background : white;
+display: flex;
+align-items: center;
+justify-content:center;
+font-size: 40px;
+margin : auto;
+color :#0d6efd;
+}
+
+
+</style>
+<body>
+<nav class="navbar navbar-dark big-primary">
+<div class="container">
+<a class="navbar-brand" href="/home">Student Portal</a>
+<a class="btn btn-light" href="/logout">Logout</a>
+</div>
+</nav>
+
+<div class="card profile-card">
+<div class="profile-header">
+<div class="profile-image">
+</div>
+
+<h3 class="mt-3">Rakesh Salla</h3>
+<p>Student</p>
+</div>
+
+<div class="card-body">
+<table class="table">
+<tr>
+<th>Name</th>
+<td>Rakesh</td>
+</tr>
+
+<tr>
+<th>Email</th>
+<td th:text="${user.email}"></td>
+</tr>
+
+<tr>
+<th>User Id</th>
+<td th:text="${user.userid}"></td>
+</tr>
+
+<tr>
+<th>Branch</th>
+<td>Computer Science</td>
+</tr>
+
+<tr>
+<th>Year</th>
+<td>2025</td>
+</tr>
+
+<tr>
+<th>Phone Number</th>
+<td>8924455347</td>
+</tr>
+</table>
+<div class="text-center">
+<a href="/home" class="btn btn-primary">
+Back to Home
+</a>
+</div>
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+</body>
+</html>

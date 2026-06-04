@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Portal Dashboard</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+body{
+    background:#f4f7fc;
+}
+
+.hero{
+    background:linear-gradient(135deg,#0d6efd,#6610f2);
+    color:white;
+    padding:40px;
+    border-radius:15px;
+}
+
+.card{
+    border:none;
+    border-radius:15px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.section-title{
+    margin-top:30px;
+    margin-bottom:15px;
+    font-weight:bold;
+}
+</style>
+</head>
+<body>
+<h2>Welcome <span sec:authentication="name"></span></h2>
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+<div class="container">
+<a class="navbar-brand" href="#">🎓 Student Portal</a>
+
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="navbarNav">
+<ul class="navbar-nav ms-auto">
+<li class="nav-item">
+<a class="nav-link active" href="#">Home</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="/courses">Courses</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="/assignments">Assignments</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="/attendance">Attendance</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="/exams">Exam</a>
+</li>
+
+
+
+
+
+<li class="nav-item">
+<a class="nav-link" href="/profile">Profile</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link text-warning" href="/logout">Logout</a>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+<input type="text" name="courseName" required>
+<input type="text" name="faculty" required>
+<input type="text" name="duration" required>
+
+
+<div class="container mt-4">
+
+<!-- Welcome Section -->
+<div class="hero">
+<h2>Welcome to Student Portal 🎉</h2>
+<p>Track your courses, assignments, attendance, and exams in one place.</p>
+</div>
+
+<!-- Dashboard Cards -->
+<h4 class="section-title">Dashboard Overview</h4>
+
+<div class="row g-4">
+
+<div class="col-md-3">
+<div class="card text-center p-3">
+<h5>📚 Courses</h5>
+<h2>5</h2>
+<p>Enrolled Courses</p>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card text-center p-3">
+<h5>📝 Assignments</h5>
+<h2>3</h2>
+<p>Pending Tasks</p>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card text-center p-3">
+<h5>📊 Attendance</h5>
+<h2>85%</h2>
+<p>Current Attendance</p>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card text-center p-3">
+<h5>📅 Exams</h5>
+<h2>2</h2>
+<p>Upcoming Exams</p>
+</div>
+</div>
+
+</div>
+
+<!-- Courses -->
+<h4 class="section-title">My Courses</h4>
+
+<div class="row g-4">
+
+<div class="col-md-4">
+<div class="card p-3">
+<h5>Java Programming</h5>
+<p>Learn Core Java Concepts.</p>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card p-3">
+<h5>Spring Boot</h5>
+<p>Build Enterprise Applications.</p>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card p-3">
+<h5>Data Structures</h5>
+<p>Master Algorithms  DSA.</p>
+</div>
+</div>
+
+</div>
+
+<!-- Assignments -->
+<h4 class="section-title">Upcoming Assignments</h4>
+
+<div class="card p-3">
+<table class="table table-hover">
+<thead>
+<tr>
+<th>Assignment</th>
+<th>Subject</th>
+<th>Due Date</th>
+<th>Status</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+<td>Mini Project Report</td>
+<td>Spring Boot</td>
+<td>15 June</td>
+<td><span class="badge bg-warning">Pending</span></td>
+</tr>
+
+<tr>
+<td>DSA Worksheet</td>
+<td>Data Structures</td>
+<td>20 June</td>
+<td><span class="badge bg-success">Completed</span></td>
+</tr>
+
+<tr>
+<td>Java Quiz</td>
+<td>Java</td>
+<td>25 June</td>
+<td><span class="badge bg-danger">Not Started</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<!-- Exam Schedule -->
+<h4 class="section-title">Upcoming Exams</h4>
+
+<div class="card p-3">
+<table class="table table-bordered">
+<thead>
+<tr>
+<th>Subject</th>
+<th>Date</th>
+<th>Time</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+<td>Java</td>
+<td>20 June 2026</td>
+<td>10:00 AM</td>
+</tr>
+
+<tr>
+<td>DBMS</td>
+<td>25 June 2026</td>
+<td>2:00 PM</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<br>
+<a href="/profile" class="btn btn-primary">
+    My Profile
+</a>
+<a href="/courses" class="btn btn-success">
+    View Courses
+</a>
+<a href="/attendance" class="btn btn-info">
+    📊 Attendance
+</a>
+<a href="/exams" class="btn btn-danger">
+ Exams
+</a>
+
+<br><br>
+<a href="/results" class="text-decoration-none">
+    <div class="card shadow p-3 text-center">
+        <h4>📊 Results</h4>
+        <p>View Academic Results</p>
+    </div>
+</a>
+
+
+
+<a href="/announcements" class="text-decoration-none">
+    <div class="card shadow p-3 text-center">
+        <h4>📢 Announcements</h4>
+        <p>View Latest Updates</p>
+    </div>
+</a>
+
+
+
+<footer class="text-center mt-4">
+ @ 2026 Student Portal
+</footer>
+</body>
+</html>
